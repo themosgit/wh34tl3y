@@ -35,8 +35,6 @@ in
   home.sessionVariables.EZA_COLORS = "xx=0"; # https://github.com/eza-community/eza/issues/994
   home.sessionVariables.EZA_ICON_SPACING = 2;
 
-
-
   #SSH
   programs.ssh = {
     enable = true;
@@ -86,7 +84,7 @@ in
         wget
         ;
 
-    inherit(pkgs)
+      inherit (pkgs)
         git
         git-lfs
         neovim
@@ -99,11 +97,12 @@ in
         presenterm
         glow
         opencode
+        claude-code
+        mistral-vibe
         ;
 
-
-     #security things
-     inherit (pkgs)
+      #security things
+      inherit (pkgs)
         curl
         openvpn
         ffuf
@@ -113,14 +112,14 @@ in
         tcptraceroute
         ;
 
-     inherit (pkgs.llvmPackages)
+      inherit (pkgs.llvmPackages)
         clang
         clang-tools
         lldb
         libllvm
         libcxx
         bintools-unwrapped
-     ;
+        ;
       # Useful nix related tools
       inherit (pkgs)
         comma # run software from without installing it
@@ -136,10 +135,10 @@ in
     // lib.optionalAttrs pkgs.stdenv.isDarwin {
       inherit (pkgs)
         m-cli # useful macOS CLI commands
-        prefmanager # tool for working with macOS defaults
         swift-format
         swiftlint
         ;
+      prefmanager = pkgs.prefmanager; # tool for working with macOS defaults
     }
   );
 }

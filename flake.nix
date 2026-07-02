@@ -27,8 +27,6 @@
     prefmanager = {
       url = "github:malob/prefmanager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.flake-compat.follows = "flake-compat";
-      inputs.flake-utils.follows = "flake-utils";
     };
   };
 
@@ -57,7 +55,6 @@
         };
         overlays =
           attrValues self.overlays
-          ++ [ inputs.prefmanager.overlays.prefmanager ]
           ++ singleton (
             final: prev:
             (optionalAttrs (prev.stdenv.hostPlatform.system == "aarch64-darwin") {
@@ -114,6 +111,10 @@
 
         tweaks = final: _: {
           # Add temporary overrides here
+        };
+
+        prefmanager = final: prev: {
+          prefmanager = inputs.prefmanager.packages.${final.system}.prefmanager;
         };
       };
       # }}}
