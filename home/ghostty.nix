@@ -23,8 +23,7 @@ in
     shell-integration = "fish";
 
     macos-icon = "xray";
-    color-sheme = "auto";
-    theme = "ayu-light@light:ayu@dark";
+    theme = "light:ayu light,dark:ayu";
     window-theme = "system";
     window-colorspace = "display-p3";
     # background-blur-radius = 20;
