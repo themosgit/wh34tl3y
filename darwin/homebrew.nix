@@ -37,6 +37,7 @@ in
     "skim"
     "mullvad-vpn"
     "tunnelblick"
+    "claude"
   ];
 
   # Hack: https://github.com/ghostty-org/ghostty/discussions/2832
