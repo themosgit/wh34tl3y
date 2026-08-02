@@ -48,6 +48,7 @@ in
       "glados" = {
         hostname = "ssh.gl4dos.com";
         user = "themos";
+        proxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
       };
     };
   };
@@ -103,6 +104,7 @@ in
 
       #security things
       inherit (pkgs)
+        cloudflared
         curl
         openvpn
         ffuf
