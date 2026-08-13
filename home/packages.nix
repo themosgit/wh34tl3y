@@ -99,7 +99,6 @@ in
         glow
         opencode
         claude-code
-        mistral-vibe
         ;
 
       #security things
