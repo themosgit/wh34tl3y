@@ -99,6 +99,7 @@ in
         glow
         opencode
         claude-code
+        pi-coding-agent
         ;
 
       #security things
